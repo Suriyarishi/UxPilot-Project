@@ -14,41 +14,55 @@ import {
   Palette,
   Layers
 } from "lucide-react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useParams } from "next/navigation";
 
 export default function AuditResult() {
   const router = useRouter();
+  const params = useParams();
+  const [result, setResult] = useState<any>(null);
 
-  // Mock data based on the requested format
-  const result = {
-    score: 84,
-    hierarchy: [
-      "The primary headline is well-positioned but lacks sufficient weight.",
-      "Secondary information competes too much with the main hero section.",
-      "The user's eye is drawn to the image before the value proposition."
-    ],
-    cta: [
-      "The 'Get Started' button has good contrast but could be larger.",
-      "Secondary CTAs in the header are distracting from the main conversion goal.",
-      "Lack of hover state feedback makes the button feel non-interactive."
-    ],
-    typography: [
-      "Font pairings are modern and professional.",
-      "Line height in body text is slightly tight, affecting readability.",
-      "H2 headings are too similar in size to H1."
-    ],
-    accessibility: [
-      "Button text contrast is within AAA standards.",
-      "Form inputs lack explicit labels (rely on placeholders).",
-      "Focus states are missing for keyboard navigation."
-    ],
-    suggestions: [
-      "Increase font size of the main CTA by 2px.",
-      "Add a subtle drop shadow to the primary button for better depth.",
-      "Use more white space between the hero and features section."
-    ]
-  };
+  useEffect(() => {
+    if (params.id === "new-audit") {
+      const stored = localStorage.getItem("lastAuditResult");
+      if (stored) {
+        setResult(JSON.parse(stored));
+      }
+    } else {
+      // Mock data for demo purposes
+      setResult({
+        score: 84,
+        hierarchy: [
+          "The primary headline is well-positioned but lacks sufficient weight.",
+          "Secondary information competes too much with the main hero section.",
+          "The user's eye is drawn to the image before the value proposition."
+        ],
+        cta: [
+          "The 'Get Started' button has good contrast but could be larger.",
+          "Secondary CTAs in the header are distracting from the main conversion goal.",
+          "Lack of hover state feedback makes the button feel non-interactive."
+        ],
+        typography: [
+          "Font pairings are modern and professional.",
+          "Line height in body text is slightly tight, affecting readability.",
+          "H2 headings are too similar in size to H1."
+        ],
+        accessibility: [
+          "Button text contrast is within AAA standards.",
+          "Form inputs lack explicit labels (rely on placeholders).",
+          "Focus states are missing for keyboard navigation."
+        ],
+        suggestions: [
+          "Increase font size of the main CTA by 2px.",
+          "Add a subtle drop shadow to the primary button for better depth.",
+          "Use more white space between the hero and features section."
+        ]
+      });
+    }
+  }, [params.id]);
+
+  if (!result) return <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-color)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading...</div>;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-color)', paddingBottom: '80px' }}>

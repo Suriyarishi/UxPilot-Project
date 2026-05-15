@@ -17,8 +17,41 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
-  const [dragActive, setDragActive] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = (error) => reject(error);
+    });
+  };
+
+  const handleAnalysis = async (file: File) => {
+    setIsLoading(true);
+    try {
+      const base64 = await fileToBase64(file);
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: base64 }),
+      });
+
+      if (!response.ok) throw new Error("Analysis failed");
+
+      const data = await response.json();
+      // Store result in local storage for demo purposes (or use a real database)
+      localStorage.setItem("lastAuditResult", JSON.stringify(data));
+      router.push("/audit/new-audit");
+    } catch (error) {
+      console.error(error);
+      alert("Error analyzing image. Please check console.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -35,9 +68,7 @@ export default function Dashboard() {
     e.stopPropagation();
     setDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      // Simulate processing
-      alert("Image uploaded! In a real app, this would start the Gemini analysis.");
-      router.push("/audit/demo-result");
+      handleAnalysis(e.dataTransfer.files[0]);
     }
   };
 
@@ -150,11 +181,21 @@ export default function Dashboard() {
           }}>
             <Upload size={32} />
           </div>
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '8px' }}>Upload a Screenshot</h3>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>Drag & drop your UI design (PNG, JPG) or click to browse</p>
-          <input type="file" id="file-upload" style={{ display: 'none' }} onChange={(e) => e.target.files?.[0] && router.push("/audit/demo-result")} />
-          <label htmlFor="file-upload" className="btn-secondary" style={{ cursor: 'pointer' }}>
-            Browse Files
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '8px' }}>
+            {isLoading ? "Analyzing UI..." : "Upload a Screenshot"}
+          </h3>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
+            {isLoading ? "Our AI is scanning your design for UX issues. This takes about 10-15 seconds." : "Drag & drop your UI design (PNG, JPG) or click to browse"}
+          </p>
+          <input 
+            type="file" 
+            id="file-upload" 
+            style={{ display: 'none' }} 
+            onChange={(e) => e.target.files?.[0] && handleAnalysis(e.target.files[0])} 
+            disabled={isLoading}
+          />
+          <label htmlFor="file-upload" className="btn-secondary" style={{ cursor: 'pointer', opacity: isLoading ? 0.5 : 1 }}>
+            {isLoading ? "Processing..." : "Browse Files"}
           </label>
         </section>
 

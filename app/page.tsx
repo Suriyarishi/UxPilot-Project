@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PricingSection from "@/components/PricingSection";
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, BarChart3, Layout, MousePointer2 } from "lucide-react";
 import Link from "next/link";
 
@@ -102,60 +103,9 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing Section */}
-      <section id="pricing" className="section-padding">
-        <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '60px' }}>
-            <h2 style={{ fontSize: '2.5rem', marginBottom: '16px' }}>Simple, <span className="gradient-text">Transparent</span> Pricing</h2>
-            <p style={{ color: 'var(--text-secondary)' }}>Choose a plan that fits your workflow.</p>
-          </div>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '32px', maxWidth: '1000px', margin: '0 auto' }}>
-            <div className="glass" style={{ padding: '40px', position: 'relative' }}>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Starter</h3>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '24px' }}>$0 <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-secondary)' }}>/mo</span></div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> 3 AI Audits per month</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> Basic visual hierarchy</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> Community support</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center', opacity: 0.5 }}><CheckCircle2 size={18} /> PDF Export</li>
-              </ul>
-              <Link href="/dashboard" className="btn-secondary" style={{ width: '100%' }}>Get Started</Link>
-            </div>
+      <PricingSection />
 
-            <div className="glass" style={{ padding: '40px', border: '2px solid var(--accent-purple)', transform: 'scale(1.05)', zIndex: 1 }}>
-              <div style={{ position: 'absolute', top: '-15px', right: '20px', backgroundColor: 'var(--accent-purple)', padding: '4px 12px', borderRadius: '20px', fontSize: '0.8rem', fontWeight: 600 }}>POPULAR</div>
-              <h3 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>Pro</h3>
-              <div style={{ fontSize: '2.5rem', fontWeight: 800, marginBottom: '24px' }}>$29 <span style={{ fontSize: '1rem', fontWeight: 400, color: 'var(--text-secondary)' }}>/mo</span></div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> Unlimited AI Audits</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> Advanced accessibility audit</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> Priority processing</li>
-                <li style={{ display: 'flex', gap: '10px', alignItems: 'center' }}><CheckCircle2 size={18} color="#27c93f" /> PDF Export & Sharing</li>
-              </ul>
-              <Link href="/dashboard" className="btn-primary" style={{ width: '100%' }}>Upgrade Now</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="section-padding" style={{ backgroundColor: 'var(--bg-accent)' }}>
-        <div className="container" style={{ maxWidth: '800px' }}>
-          <h2 style={{ textAlign: 'center', fontSize: '2.5rem', marginBottom: '48px' }}>Common <span className="gradient-text">Questions</span></h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            {[
-              { q: "How accurate is the AI UX Audit?", a: "Our system uses Google's Gemini 1.5 Vision model, trained on thousands of high-converting UI designs and UX best practices." },
-              { q: "Can I use it for mobile apps?", a: "Yes! Simply upload a mobile screenshot, and the AI will analyze it based on mobile-first UX guidelines." },
-              { q: "Is there a free trial?", a: "We offer a Starter plan that gives you 3 free audits per month forever. No credit card required." }
-            ].map((item, i) => (
-              <div key={i} className="glass" style={{ padding: '24px' }}>
-                <h4 style={{ marginBottom: '12px', fontSize: '1.1rem' }}>{item.q}</h4>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6' }}>{item.a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* FAQ Section is now part of PricingSection */}
 
       <Footer />
     </main>
